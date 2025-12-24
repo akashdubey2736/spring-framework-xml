@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN 2.0//EN"
+        "http://www.springframework.org/dtd/spring-beans-2.0.dtd">
+
+<beans>
+	<bean id="student1" class="com.jeumots.spring_framework_xml.Student" scope="prototype" autowire="byType">
+	<property name="rollNo" value="101"/>
+	<property name="sName" value="David"/>
+	<property name="age" value="18"/>
+	<!--<property name="comp" ref="comp"/> Assiging using autowiring-->
+	</bean>
+	
+	<bean id="student2" class="com.jeumots.spring_framework_xml.Student" scope="singleton" lazy-init="true">
+	<constructor-arg  value="102"/>
+	<constructor-arg  value="John"/>
+	<constructor-arg  value="20"/>
+	<constructor-arg  ref="desk"/>
+	</bean>
+	
+	<bean id="comp" class="com.jeumots.spring_framework_xml.Laptop" primary="True">
+	</bean>
+	
+	<bean id="desk" class="com.jeumots.spring_framework_xml.Desktop">
+	</bean>
+
+</beans>
